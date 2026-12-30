@@ -17,7 +17,7 @@ button:hover{border-color:var(--blue)}button.active,button.primary{background:va
 h2{font-size:19px;margin:0 0 8px}.hint{font-size:14px;color:var(--muted);line-height:1.5}
 .diagram{width:100%;display:block;max-height:590px;object-fit:contain;margin:auto}
 .target{fill:#fff;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:5 4}.targetText{fill:var(--blue);font-weight:800;font-size:15px}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:120px;margin:18px 0}.choices button{font-size:19px;min-height:53px;background:#f5f7fa;color:#172033;border:1px solid #d8deea;display:block;width:100%;visibility:visible;opacity:1}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.choices button{font-size:19px;min-height:53px}
 .feedback{min-height:28px;font-weight:800;margin:10px 0}.good{color:var(--green)}.bad{color:var(--red)}
 .tip{background:#eff8f2;border:1px solid #ccebd6;border-radius:12px;padding:13px;font-size:14px;line-height:1.5;margin-top:12px}
 .triangle{width:100%;max-height:250px;display:block}.statrow{display:flex;gap:10px;margin:15px 0}.stat{background:#f7f8fb;border-radius:10px;padding:10px;text-align:center;flex:1}.stat b{display:block;font-size:21px}.stat span{font-size:12px;color:var(--muted)}
@@ -36,17 +36,30 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
 <g stroke="#333" stroke-width="1.5"><line x1="40" y1="310" x2="580" y2="310"/><line x1="310" y1="580" x2="310" y2="40"/></g>
 <path d="M580 310 l-13 -7 v14z M310 40 l-7 13 h14z" fill="#222"/>
 <g fill="#172033" font-size="15"><text x="585" y="304">x</text><text x="320" y="35">y</text></g>
-<g stroke="#c7cbd4" stroke-width="1" id="angleSpokes"></g>
-<g font-size="18" font-weight="800" text-anchor="middle" fill="#3156d8">
-<text x="420" y="195">(cos, sin)</text><text x="200" y="195">(-cos, sin)</text>
-<text x="200" y="435">(-cos, -sin)</text><text x="420" y="435">(cos, -sin)</text>
-</g><g id="circleLabels" font-size="13" fill="#172033" font-weight="650"></g>
+<g stroke="#c7cbd4" stroke-width="1">
+<line x1="310" y1="310" x2="540" y2="310"/><line x1="310" y1="310" x2="509" y2="195"/><line x1="310" y1="310" x2="473" y2="147"/><line x1="310" y1="310" x2="425" y2="111"/><line x1="310" y1="310" x2="310" y2="80"/>
+<line x1="310" y1="310" x2="195" y2="111"/><line x1="310" y1="310" x2="147" y2="147"/><line x1="310" y1="310" x2="111" y2="195"/><line x1="310" y1="310" x2="80" y2="310"/>
+<line x1="310" y1="310" x2="111" y2="425"/><line x1="310" y1="310" x2="147" y2="473"/><line x1="310" y1="310" x2="195" y2="509"/><line x1="310" y1="310" x2="310" y2="540"/>
+<line x1="310" y1="310" x2="425" y2="509"/><line x1="310" y1="310" x2="473" y2="473"/><line x1="310" y1="310" x2="509" y2="425"/>
+</g>
+<g id="circleLabels" font-size="13" fill="#172033" font-weight="650"></g>
+<g id="quadrantLabels" fill="#3156d8" font-size="16" font-weight="800" text-anchor="middle">
+<text x="430" y="210">(cos,sin)</text>
+<text x="190" y="210">(-cos,sin)</text>
+<text x="190" y="430">(-cos,-sin)</text>
+<text x="430" y="430">(cos,-sin)</text>
+</g>
 <g id="missingMark"></g>
 </svg>
 </div>
 <div id="triangleView" style="display:none">
-<img class="triangle" src="data:image/webp;base64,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" alt="Special right triangles: 30 degree, 60 degree, 90 degree triangle with sides 1, square root of 3, and 2; and 45 degree, 45 degree, 90 degree triangle with sides 1, 1, and square root of 2" style="width:100%;height:auto;max-height:none;object-fit:contain">
-<p class="hint">Use these reference triangles to recall the exact trigonometric ratios.</p>
+<svg class="triangle" viewBox="0 0 500 270">
+<g stroke="#172033" stroke-width="3" fill="none"><path d="M55 235 L260 235 L260 30 Z"/><path d="M245 235 L260 220 L260 235" stroke-width="1.5"/></g>
+<g font-size="19" fill="#172033"><text x="125" y="260">1 unit</text><text x="270" y="135">√3 units</text><text x="130" y="105">2 units</text><text x="75" y="218">60°</text><text x="225" y="65">30°</text></g>
+<g stroke="#172033" stroke-width="3" fill="none"><path d="M310 235 L465 235 L310 80 Z"/></g>
+<g font-size="19" fill="#172033"><text x="365" y="260">1 unit</text><text x="295" y="160">1 unit</text><text x="380" y="130">√2 units</text><text x="420" y="215">45°</text><text x="320" y="105">45°</text></g>
+</svg>
+<p class="hint">30°–60°–90° triangle sides: 1, √3, 2. The 45°–45°–90° triangle sides: 1, 1, √2.</p>
 </div>
 </section>
 <aside class="card">
@@ -80,34 +93,30 @@ const data=[
 {a:330,coord:"(√3/2, -1/2)",sin:"-1/2",cos:"√3/2",tan:"-1/√3"},
 {a:360,coord:"(1, 0)",sin:"0",cos:"1",tan:"0"}
 ];
-const funcs=["sin","cos","tan"],pool=["0","1","-1","1/2","-1/2","√2/2","-√2/2","1/√2","-1/√2","√3/2","-√3/2","1/√3","-1/√3","√3","-√3","undefined"];
+const funcs=["sin","cos","tan","coordinate"],pool=["0","1","-1","1/2","-1/2","√2/2","-√2/2","1/√2","-1/√2","√3/2","-√3/2","1/√3","-1/√3","√3","-√3","undefined","(1, 0)","(0, 1)","(-1, 0)","(0, -1)"];
 let q,score=0,round=1,locked=false,mode="circle";
 const labels=document.getElementById("circleLabels"),mark=document.getElementById("missingMark");
-data.forEach(d=>{
- const rad=d.a*Math.PI/180,x=310+230*Math.cos(rad),y=310-230*Math.sin(rad);
- const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",x+ (x>310?8:-8));t.setAttribute("y",y+(y<310?-8:17));t.setAttribute("text-anchor",x>310?"start":"end");t.textContent=d.a+"°";labels.appendChild(t);
-});
-function newQ(){locked=false;let d=data[Math.floor(Math.random()*data.length)],fn=funcs[Math.floor(Math.random()*funcs.length)];q={d,fn};let ans=d[fn];document.getElementById("question").textContent=`What is ${fn} ${d.a}°?`;document.getElementById("feedback").textContent="";mark.innerHTML="";showAngleLabel(d);
+function newQ(){locked=false;let d=data[Math.floor(Math.random()*data.length)],fn=funcs[Math.floor(Math.random()*funcs.length)];if(fn==="coordinate"&&d.a%90!==0&&d.a%45!==0)fn="sin";q={d,fn};let ans=fn==="coordinate"?d.coord:d[fn];document.getElementById("question").textContent=fn==="coordinate"?`What are the coordinates at ${d.a}°?`:`What is ${fn} ${d.a}°?`;document.getElementById("feedback").textContent="";mark.innerHTML="";labels.innerHTML="";
  const rad=d.a*Math.PI/180,x=310+230*Math.cos(rad),y=310-230*Math.sin(rad);
  if(mode==="circle"){
- const ray=`<line x1="310" y1="310" x2="${x}" y2="${y}" stroke="#3156d8" stroke-width="3"/><circle cx="${x}" cy="${y}" r="5" fill="#3156d8"/>`;
- const arcR=35, sx=310+arcR, sy=310, ex=310+arcR*Math.cos(rad), ey=310-arcR*Math.sin(rad);
- const large=d.a>180?1:0;
- const arc=d.a===0?"":`<path d="M ${sx} ${sy} A ${arcR} ${arcR} 0 ${large} 0 ${ex} ${ey}" fill="none" stroke="#3156d8" stroke-width="2"/>`;
- mark.innerHTML=ray+arc;
-}
- let opts=new Set([ans]);
- while(opts.size<4){let candidate=pool[Math.floor(Math.random()*pool.length)];if(candidate!==ans)opts.add(candidate);}
- let arr=[...opts].sort(()=>Math.random()-.5),box=document.getElementById("choices");
- box.innerHTML=""; box.style.display="grid";
- arr.forEach(v=>{let b=document.createElement("button");b.type="button";b.className="choice-option";b.textContent=v;b.onclick=()=>check(b,v,ans);box.appendChild(b)});
- if(box.children.length!==4){box.innerHTML="";["0","1/2","√2/2",ans].forEach(v=>{let b=document.createElement("button");b.type="button";b.className="choice-option";b.textContent=v;b.onclick=()=>check(b,v,ans);box.appendChild(b)});}
-
+  mark.innerHTML=`<circle cx="${x}" cy="${y}" r="9" fill="#3156d8" stroke="#fff" stroke-width="3"/><line x1="310" y1="310" x2="${x}" y2="${y}" stroke="#3156d8" stroke-width="2"/>`;
+  const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+  t.setAttribute("x",x+(x>310?12:-12));
+  t.setAttribute("y",y+(y<310?-12:22));
+  t.setAttribute("text-anchor",x>310?"start":"end");
+  t.setAttribute("fill","#172033");
+  t.setAttribute("font-size","14");
+  t.setAttribute("font-weight","800");
+  t.textContent=d.a+"°";
+  labels.appendChild(t);
+ }
+ let opts=new Set([ans]);while(opts.size<4)opts.add(pool[Math.floor(Math.random()*pool.length)]);let arr=[...opts].sort(()=>Math.random()-.5),box=document.getElementById("choices");box.innerHTML="";
+ arr.forEach(v=>{let b=document.createElement("button");b.textContent=v;b.onclick=()=>check(b,v,ans);box.appendChild(b)});
 }
 function check(btn,v,ans){if(locked)return;locked=true;let ok=v===ans||(v==="1/√2"&&ans==="√2/2")||(v==="-1/√2"&&ans==="-√2/2");document.querySelectorAll("#choices button").forEach(b=>{b.disabled=true;if(b.textContent===ans)b.style.background="#e8f7ee";});let f=document.getElementById("feedback");if(ok){score++;f.className="feedback good";f.textContent="Correct! Blank completed."; }else{f.className="feedback bad";f.textContent="Not quite. The correct value is "+ans+".";btn.style.background="#fff0f0";}if(ans==="√2/2"||ans==="1/√2")f.textContent+=" Remember: √2/2 = 1/√2.";document.getElementById("score").textContent=score;}
 document.getElementById("next").onclick=()=>{round++;document.getElementById("round").textContent=round;newQ()};
 document.getElementById("showHint").onclick=()=>{let h=document.getElementById("hint");h.style.display=h.style.display==="none"?"block":"none"};
-document.getElementById("unitTab").onclick=()=>{mode="circle";document.getElementById("circleView").style.display="block";document.getElementById("triangleView").style.display="none";document.getElementById("unitTab").classList.add("active");document.getElementById("triTab").classList.remove("active");document.getElementById("diagramTitle").textContent="Complete the unit circle";document.getElementById("diagramHint").textContent="Only the angle in the question is labeled. The other special-angle labels and guide spokes are hidden.";newQ()};
+document.getElementById("unitTab").onclick=()=>{mode="circle";document.getElementById("circleView").style.display="block";document.getElementById("triangleView").style.display="none";document.getElementById("unitTab").classList.add("active");document.getElementById("triTab").classList.remove("active");document.getElementById("diagramTitle").textContent="Complete the unit circle";document.getElementById("diagramHint").textContent="One angle value or coordinate is hidden. Choose the answer to fill the blank.";newQ()};
 document.getElementById("triTab").onclick=()=>{mode="tri";document.getElementById("circleView").style.display="none";document.getElementById("triangleView").style.display="block";document.getElementById("triTab").classList.add("active");document.getElementById("unitTab").classList.remove("active");document.getElementById("diagramTitle").textContent="Recall the special triangles";document.getElementById("diagramHint").textContent="Use the 30°–60°–90° or 45°–45°–90° triangle to answer.";newQ()};
 newQ();
 </script></body></html>
