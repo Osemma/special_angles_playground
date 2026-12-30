@@ -1,239 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EMSA 300 Mathematics | Special Angles Play Ground</title>
 <style>
-  :root {
-    --ink:#172033; --muted:#667085; --blue:#3457d5; --blue-soft:#eef2ff;
-    --green:#16834a; --green-soft:#e8f7ee; --red:#c43c45; --red-soft:#fff0f0;
-    --gold:#f5b82e; --line:#e5e9f2; --card:#fff; --bg:#fff;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .wrap{max-width:1100px;margin:auto;padding:24px 18px 50px}
-  header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px}
-  .brand{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
-  h1{font-size:clamp(25px,4vw,42px);line-height:1.05;margin:8px 0}
-  .subtitle{color:var(--muted);margin:0}
-  .pill{border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-weight:700;font-size:13px;background:#fff}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-  .tab,button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:11px 15px;font-weight:750;transition:.15s}
-  .tab.active,button.primary{background:var(--blue);border-color:var(--blue);color:white}
-  button:hover,.tab:hover{transform:translateY(-1px);box-shadow:0 4px 14px #17203312}
-  button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-  .panel{border:1px solid var(--line);border-radius:20px;padding:22px;background:white;box-shadow:0 10px 30px #17203308}
-  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:18px 12px 35px}}
-  .section-title{font-size:20px;margin:0 0 6px}
-  .hint{color:var(--muted);font-size:14px;line-height:1.5}
-  .table-wrap{overflow-x:auto;margin-top:16px}
-  table{width:100%;border-collapse:collapse;min-width:440px}
-  th,td{text-align:center;padding:13px 10px;border-bottom:1px solid var(--line)}
-  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em}
-  td:first-child{font-weight:850}
-  .value{font-size:18px;font-weight:850;color:var(--blue)}
-  .fraction{white-space:nowrap}
-  .fraction sup{font-size:.65em}
-  .root{font-family:Georgia,serif}
-  .equiv{display:block;font-size:11px;color:var(--green);font-weight:650;margin-top:3px}
-  .memory{background:var(--green-soft);border:1px solid #c8ebd6;border-radius:14px;padding:14px;margin-top:15px;font-size:14px;line-height:1.5}
-  .memory strong{color:var(--green)}
-  .angle-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-  .angle-btn{min-width:55px}
-  .angle-btn.selected{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
-  .flash-card{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#f6f8ff,#fff);border:1px solid #e3e8ff;border-radius:18px;padding:22px}
-  .big-angle{font-size:clamp(42px,8vw,66px);font-weight:950;color:var(--blue);line-height:1}
-  .prompt{font-size:17px;font-weight:800;margin:15px 0 5px}
-  .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
-  .answer{font-size:20px;min-height:55px}
-  .answer.correct{background:var(--green-soft);border-color:var(--green);color:var(--green)}
-  .answer.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
-  .feedback{min-height:28px;font-weight:750;margin:8px 0}
-  .feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
-  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-  .stat{flex:1;min-width:90px;background:#f8f9fc;border-radius:12px;padding:12px;text-align:center}
-  .stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
-  .select-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
-  select{padding:11px;border:1px solid var(--line);border-radius:11px;background:white;font:inherit}
-  .footer-note{font-size:12px;color:var(--muted);text-align:center;margin-top:25px}
-  .hidden{display:none!important}
+:root{--blue:#3156d8;--ink:#172033;--muted:#667085;--line:#e3e7ef;--green:#15804a;--red:#c13b46;--soft:#f5f7ff}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 18px 45px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px}
+.brand{font-weight:900;color:var(--blue);letter-spacing:.1em;font-size:13px;text-transform:uppercase}h1{font-size:clamp(27px,4vw,42px);margin:7px 0}.sub{color:var(--muted);margin:0}
+.tabs,.controls,.choices{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+button,select{font:inherit;font-weight:700;padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}button.active,button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:18px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}main{padding:18px 12px}}
+.card{border:1px solid var(--line);border-radius:18px;padding:18px;background:white;box-shadow:0 8px 25px #17203308}
+h2{font-size:19px;margin:0 0 8px}.hint{font-size:14px;color:var(--muted);line-height:1.5}
+.diagram{width:100%;display:block;max-height:590px;object-fit:contain;margin:auto}
+.target{fill:#fff;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:5 4}.targetText{fill:var(--blue);font-weight:800;font-size:15px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.choices button{font-size:19px;min-height:53px}
+.feedback{min-height:28px;font-weight:800;margin:10px 0}.good{color:var(--green)}.bad{color:var(--red)}
+.tip{background:#eff8f2;border:1px solid #ccebd6;border-radius:12px;padding:13px;font-size:14px;line-height:1.5;margin-top:12px}
+.triangle{width:100%;max-height:250px;display:block}.statrow{display:flex;gap:10px;margin:15px 0}.stat{background:#f7f8fb;border-radius:10px;padding:10px;text-align:center;flex:1}.stat b{display:block;font-size:21px}.stat span{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-  <div>
-    <div class="brand">EMSA 300 Mathematics</div>
-    <h1>Special Angles Play Ground</h1>
-    <p class="subtitle">Learn the pattern. Practise the values. Master the angles.</p>
-  </div>
-  <div class="pill">sin · cos · tan | 0° to 90°</div>
-</header>
-
-<nav class="tabs" aria-label="Learning modes">
-  <button class="tab active" data-tab="chart">Value chart</button>
-  <button class="tab" data-tab="flash">Flash cards</button>
-  <button class="tab" data-tab="quiz">Quick quiz</button>
-</nav>
-
-<section id="chart" class="grid">
-  <div class="panel">
-    <h2 class="section-title">The special angles table</h2>
-    <p class="hint">Memorize the values from left to right. Every answer is shown as a fraction or surd, never a decimal.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Angle</th><th>sin θ</th><th>cos θ</th><th>tan θ</th></tr></thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-    <div class="memory">
-      <strong>Remember this equivalent form:</strong><br>
-      <span class="root">1/√2 = √2/2</span>. They mean exactly the same number.
-      We usually rationalize the denominator and write <b>√2/2</b> in the table.
-    </div>
-  </div>
-  <div class="panel">
-    <h2 class="section-title">Build the pattern</h2>
-    <p class="hint">For sine, the numerators follow √0, √1, √2, √3, √4. Divide each by 2.</p>
-    <div class="flash-card">
-      <div style="font-size:13px;color:var(--muted);font-weight:800;letter-spacing:.08em">SINE PATTERN</div>
-      <div class="big-angle root">√0/2 · √1/2 · √2/2 · √3/2 · √4/2</div>
-      <p class="hint">Angles: 0°, 30°, 45°, 60°, 90°</p>
-    </div>
-    <div class="memory">
-      <strong>Cosine is the sine pattern backwards.</strong><br>
-      tan θ = sin θ ÷ cos θ. At 90°, cos θ = 0, so tan 90° is undefined.
-    </div>
-  </div>
-</section>
-
-<section id="flash" class="hidden">
-  <div class="panel">
-    <h2 class="section-title">Flash cards</h2>
-    <p class="hint">Pick a special angle, then reveal a value. Try saying it out loud before you reveal it.</p>
-    <div class="angle-row" id="flashAngles"></div>
-    <div class="select-row"><label for="flashFunction">Function:</label>
-      <select id="flashFunction"><option value="sin">sin θ</option><option value="cos">cos θ</option><option value="tan">tan θ</option></select>
-      <button class="primary" id="revealBtn">Reveal answer</button>
-      <button id="nextFlash">Random angle</button>
-    </div>
-    <div class="flash-card">
-      <div class="big-angle" id="flashAngle">45°</div>
-      <div class="prompt" id="flashPrompt">What is sin 45°?</div>
-      <div class="big-angle root hidden" id="flashAnswer">√2/2</div>
-      <div class="hint" id="flashEquivalent"></div>
-    </div>
-  </div>
-</section>
-
-<section id="quiz" class="hidden grid">
-  <div class="panel">
-    <h2 class="section-title">Quick quiz</h2>
-    <p class="hint">Choose the exact value. The app checks your answer instantly and explains the √2/2 and 1/√2 equivalence when relevant.</p>
-    <div class="stats">
-      <div class="stat"><b id="score">0</b><span>Correct</span></div>
-      <div class="stat"><b id="round">1</b><span>Question</span></div>
-      <div class="stat"><b id="streak">0</b><span>Streak</span></div>
-    </div>
-    <div class="flash-card">
-      <div class="big-angle" id="quizAngle">30°</div>
-      <div class="prompt" id="quizPrompt">What is cos 30°?</div>
-    </div>
-    <div class="answers" id="answers"></div>
-    <div class="feedback" id="feedback" aria-live="polite"></div>
-    <button class="primary" id="nextQuestion">Next question →</button>
-  </div>
-  <div class="panel">
-    <h2 class="section-title">Quick memory tips</h2>
-    <div class="memory"><strong>Sine:</strong> √0/2, √1/2, √2/2, √3/2, √4/2</div>
-    <div class="memory"><strong>Cosine:</strong> Read the sine values in reverse.</div>
-    <div class="memory"><strong>Tangent:</strong> Divide sine by cosine. Values are 0, 1/√3, 1, √3, undefined.</div>
-    <div class="memory"><strong>Equivalent surds:</strong> 1/√2 = √2/2. In a multiple-choice question, either form represents the same value.</div>
-    <p class="hint">Quiz questions use the five standard angles: 0°, 30°, 45°, 60° and 90°.</p>
-  </div>
-</section>
-<p class="footer-note">EMSA 300 Mathematics · Special Angles Play Ground · Built for practice and recall</p>
+<body><main>
+<header><div><div class="brand">EMSA 300 Mathematics</div><h1>Special Angles Play Ground</h1><p class="sub">Look at the diagram. Recall the pattern. Fill the missing value.</p></div><b>sin · cos · tan</b></header>
+<div class="tabs"><button class="active" id="unitTab">Unit circle</button><button id="triTab">Special triangles</button></div>
+<div class="layout">
+<section class="card">
+<h2 id="diagramTitle">Complete the unit circle</h2><p class="hint" id="diagramHint">One item is hidden. Choose the correct answer to fill the blank.</p>
+<div id="circleView">
+<svg class="diagram" viewBox="0 0 620 620" role="img" aria-label="Unit circle with special angles and coordinates">
+<circle cx="310" cy="310" r="230" fill="none" stroke="#222" stroke-width="2"/>
+<g stroke="#333" stroke-width="1.5"><line x1="40" y1="310" x2="580" y2="310"/><line x1="310" y1="580" x2="310" y2="40"/></g>
+<path d="M580 310 l-13 -7 v14z M310 40 l-7 13 h14z" fill="#222"/>
+<g fill="#172033" font-size="15"><text x="585" y="304">x</text><text x="320" y="35">y</text><text x="320" y="330">0°</text><text x="320" y="67">90°</text><text x="50" y="330">180°</text><text x="320" y="570">270°</text></g>
+<g stroke="#c7cbd4" stroke-width="1">
+<line x1="310" y1="310" x2="540" y2="310"/><line x1="310" y1="310" x2="509" y2="195"/><line x1="310" y1="310" x2="473" y2="147"/><line x1="310" y1="310" x2="425" y2="111"/><line x1="310" y1="310" x2="310" y2="80"/>
+<line x1="310" y1="310" x2="195" y2="111"/><line x1="310" y1="310" x2="147" y2="147"/><line x1="310" y1="310" x2="111" y2="195"/><line x1="310" y1="310" x2="80" y2="310"/>
+<line x1="310" y1="310" x2="111" y2="425"/><line x1="310" y1="310" x2="147" y2="473"/><line x1="310" y1="310" x2="195" y2="509"/><line x1="310" y1="310" x2="310" y2="540"/>
+<line x1="310" y1="310" x2="425" y2="509"/><line x1="310" y1="310" x2="473" y2="473"/><line x1="310" y1="310" x2="509" y2="425"/>
+</g>
+<g id="circleLabels" font-size="13" fill="#172033" font-weight="650"></g>
+<g id="missingMark"></g>
+</svg>
 </div>
+<div id="triangleView" style="display:none">
+<svg class="triangle" viewBox="0 0 500 270">
+<g stroke="#172033" stroke-width="3" fill="none"><path d="M55 235 L260 235 L260 30 Z"/><path d="M245 235 L260 220 L260 235" stroke-width="1.5"/></g>
+<g font-size="19" fill="#172033"><text x="125" y="260">1 unit</text><text x="270" y="135">√3 units</text><text x="130" y="105">2 units</text><text x="75" y="218">60°</text><text x="225" y="65">30°</text></g>
+<g stroke="#172033" stroke-width="3" fill="none"><path d="M310 235 L465 235 L310 80 Z"/></g>
+<g font-size="19" fill="#172033"><text x="365" y="260">1 unit</text><text x="295" y="160">1 unit</text><text x="380" y="130">√2 units</text><text x="420" y="215">45°</text><text x="320" y="105">45°</text></g>
+</svg>
+<p class="hint">30°–60°–90° triangle sides: 1, √3, 2. The 45°–45°–90° triangle sides: 1, 1, √2.</p>
+</div>
+</section>
+<aside class="card">
+<h2 id="question">What is sin 30°?</h2><p class="hint">Select the value that belongs in the blank.</p>
+<div class="statrow"><div class="stat"><b id="score">0</b><span>Correct</span></div><div class="stat"><b id="round">1</b><span>Round</span></div></div>
+<div class="choices" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="controls"><button class="primary" id="next">Next blank →</button><button id="showHint">Show hint</button></div>
+<div class="tip" id="hint" style="display:none">For 30°, 60° and 45°, use the special right triangles. For unit-circle coordinates, the point is (cos θ, sin θ). Remember: 1/√2 = √2/2.</div>
+<div class="tip"><b>Surd reminder:</b> <span>1/√2 = √2/2</span>. Either form is correct, but √2/2 is the rationalized form.</div>
+</aside>
+</div>
+<footer>EMSA 300 Mathematics · Learn by filling the missing piece</footer>
+</main>
 <script>
-const angles = [0,30,45,60,90];
-const values = {
-  sin:["0","1/2","√2/2","√3/2","1"],
-  cos:["1","√3/2","√2/2","1/2","0"],
-  tan:["0","1/√3","1","√3","undefined"]
-};
-const equivalent = {"√2/2":"1/√2","1/√2":"√2/2"};
-const tableBody = document.getElementById("tableBody");
-angles.forEach((a,i)=>{
-  const tr=document.createElement("tr");
-  tr.innerHTML=`<td>${a}°</td>${["sin","cos","tan"].map(fn=>{
-    const v=values[fn][i];
-    return `<td class="value">${v}${equivalent[v]?`<span class="equiv">= ${equivalent[v]}</span>`:""}</td>`;
-  }).join("")}`;
-  tableBody.appendChild(tr);
+const data=[
+{a:0,coord:"(1, 0)",sin:"0",cos:"1",tan:"0"},
+{a:30,coord:"(√3/2, 1/2)",sin:"1/2",cos:"√3/2",tan:"1/√3"},
+{a:45,coord:"(√2/2, √2/2)",sin:"√2/2",cos:"√2/2",tan:"1"},
+{a:60,coord:"(1/2, √3/2)",sin:"√3/2",cos:"1/2",tan:"√3"},
+{a:90,coord:"(0, 1)",sin:"1",cos:"0",tan:"undefined"},
+{a:120,coord:"(-1/2, √3/2)",sin:"√3/2",cos:"-1/2",tan:"-√3"},
+{a:135,coord:"(-√2/2, √2/2)",sin:"√2/2",cos:"-√2/2",tan:"-1"},
+{a:150,coord:"(-√3/2, 1/2)",sin:"1/2",cos:"-√3/2",tan:"-1/√3"},
+{a:180,coord:"(-1, 0)",sin:"0",cos:"-1",tan:"0"},
+{a:210,coord:"(-√3/2, -1/2)",sin:"-1/2",cos:"-√3/2",tan:"1/√3"},
+{a:225,coord:"(-√2/2, -√2/2)",sin:"-√2/2",cos:"-√2/2",tan:"1"},
+{a:240,coord:"(-1/2, -√3/2)",sin:"-√3/2",cos:"-1/2",tan:"√3"},
+{a:270,coord:"(0, -1)",sin:"-1",cos:"0",tan:"undefined"},
+{a:300,coord:"(1/2, -√3/2)",sin:"-√3/2",cos:"1/2",tan:"-√3"},
+{a:315,coord:"(√2/2, -√2/2)",sin:"-√2/2",cos:"√2/2",tan:"-1"},
+{a:330,coord:"(√3/2, -1/2)",sin:"-1/2",cos:"√3/2",tan:"-1/√3"},
+{a:360,coord:"(1, 0)",sin:"0",cos:"1",tan:"0"}
+];
+const funcs=["sin","cos","tan","coordinate"],pool=["0","1","-1","1/2","-1/2","√2/2","-√2/2","1/√2","-1/√2","√3/2","-√3/2","1/√3","-1/√3","√3","-√3","undefined","(1, 0)","(0, 1)","(-1, 0)","(0, -1)"];
+let q,score=0,round=1,locked=false,mode="circle";
+const labels=document.getElementById("circleLabels"),mark=document.getElementById("missingMark");
+data.forEach(d=>{
+ const rad=d.a*Math.PI/180,x=310+230*Math.cos(rad),y=310-230*Math.sin(rad);
+ const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",x+ (x>310?8:-8));t.setAttribute("y",y+(y<310?-8:17));t.setAttribute("text-anchor",x>310?"start":"end");t.textContent=d.a+"°";labels.appendChild(t);
 });
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
-  ["chart","flash","quiz"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==btn.dataset.tab));
-}));
-
-let flashIndex=2;
-const flashAngles=document.getElementById("flashAngles");
-angles.forEach((a,i)=>{
-  const b=document.createElement("button"); b.className="angle-btn"; b.textContent=a+"°";
-  b.addEventListener("click",()=>setFlashAngle(i)); flashAngles.appendChild(b);
-});
-function setFlashAngle(i){
-  flashIndex=i; document.querySelectorAll(".angle-btn").forEach((b,j)=>b.classList.toggle("selected",i===j));
-  document.getElementById("flashAngle").textContent=angles[i]+"°";
-  document.getElementById("flashAnswer").classList.add("hidden");
-  document.getElementById("flashEquivalent").textContent="";
-  updateFlashPrompt();
+function newQ(){locked=false;let d=data[Math.floor(Math.random()*data.length)],fn=funcs[Math.floor(Math.random()*funcs.length)];if(fn==="coordinate"&&d.a%90!==0&&d.a%45!==0)fn="sin";q={d,fn};let ans=fn==="coordinate"?d.coord:d[fn];document.getElementById("question").textContent=fn==="coordinate"?`What are the coordinates at ${d.a}°?`:`What is ${fn} ${d.a}°?`;document.getElementById("feedback").textContent="";mark.innerHTML="";
+ const rad=d.a*Math.PI/180,x=310+230*Math.cos(rad),y=310-230*Math.sin(rad);
+ if(mode==="circle"){mark.innerHTML=`<circle cx="${x}" cy="${y}" r="13" class="target"/><text x="${x}" y="${y+5}" text-anchor="middle" class="targetText">?</text>`;}
+ let opts=new Set([ans]);while(opts.size<4)opts.add(pool[Math.floor(Math.random()*pool.length)]);let arr=[...opts].sort(()=>Math.random()-.5),box=document.getElementById("choices");box.innerHTML="";
+ arr.forEach(v=>{let b=document.createElement("button");b.textContent=v;b.onclick=()=>check(b,v,ans);box.appendChild(b)});
 }
-function updateFlashPrompt(){document.getElementById("flashPrompt").textContent=`What is ${document.getElementById("flashFunction").value} ${angles[flashIndex]}°?`;}
-document.getElementById("flashFunction").addEventListener("change",updateFlashPrompt);
-document.getElementById("revealBtn").addEventListener("click",()=>{
-  const fn=document.getElementById("flashFunction").value, ans=values[fn][flashIndex];
-  document.getElementById("flashAnswer").textContent=ans;
-  document.getElementById("flashAnswer").classList.remove("hidden");
-  document.getElementById("flashEquivalent").textContent=equivalent[ans]?`Also written as ${equivalent[ans]}. These are equal!`:"";
-});
-document.getElementById("nextFlash").addEventListener("click",()=>setFlashAngle(Math.floor(Math.random()*angles.length)));
-setFlashAngle(flashIndex);
-
-let score=0,round=1,streak=0,current=null,locked=false;
-const optionsPool=["0","1/2","1","√2/2","1/√2","√3/2","1/√3","√3","undefined"];
-function newQuestion(){
-  locked=false; current={i:Math.floor(Math.random()*5),fn:["sin","cos","tan"][Math.floor(Math.random()*3)]};
-  const answer=values[current.fn][current.i];
-  document.getElementById("quizAngle").textContent=angles[current.i]+"°";
-  document.getElementById("quizPrompt").textContent=`What is ${current.fn} ${angles[current.i]}°?`;
-  document.getElementById("feedback").textContent="";
-  document.getElementById("feedback").className="feedback";
-  const opts=new Set([answer]);
-  while(opts.size<4) opts.add(optionsPool[Math.floor(Math.random()*optionsPool.length)]);
-  const arr=[...opts].sort(()=>Math.random()-.5);
-  const box=document.getElementById("answers");box.innerHTML="";
-  arr.forEach(v=>{
-    const b=document.createElement("button");b.className="answer root";b.textContent=v;
-    b.addEventListener("click",()=>checkAnswer(b,v,answer));box.appendChild(b);
-  });
-  document.getElementById("nextQuestion").disabled=true;
-}
-function checkAnswer(btn,chosen,answer){
-  if(locked)return;locked=true;
-  const correct=chosen===answer || (chosen==="1/√2"&&answer==="√2/2") || (chosen==="√2/2"&&answer==="1/√2");
-  document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===answer || (answer==="√2/2"&&b.textContent==="1/√2"))b.classList.add("correct");});
-  const fb=document.getElementById("feedback");
-  if(correct){score++;streak++;fb.className="feedback good";fb.textContent="Correct! Great recall."; }
-  else{streak=0;btn.classList.add("wrong");fb.className="feedback bad";fb.textContent=`Not quite. The exact value is ${answer}.`; }
-  if(answer==="√2/2")fb.textContent+=" Remember: √2/2 = 1/√2.";
-  document.getElementById("score").textContent=score;document.getElementById("streak").textContent=streak;
-  document.getElementById("nextQuestion").disabled=false;
-}
-document.getElementById("nextQuestion").addEventListener("click",()=>{round++;document.getElementById("round").textContent=round;newQuestion();});
-newQuestion();
-</script>
-</body>
-</html>
+function check(btn,v,ans){if(locked)return;locked=true;let ok=v===ans||(v==="1/√2"&&ans==="√2/2")||(v==="-1/√2"&&ans==="-√2/2");document.querySelectorAll("#choices button").forEach(b=>{b.disabled=true;if(b.textContent===ans)b.style.background="#e8f7ee";});let f=document.getElementById("feedback");if(ok){score++;f.className="feedback good";f.textContent="Correct! Blank completed."; }else{f.className="feedback bad";f.textContent="Not quite. The correct value is "+ans+".";btn.style.background="#fff0f0";}if(ans==="√2/2"||ans==="1/√2")f.textContent+=" Remember: √2/2 = 1/√2.";document.getElementById("score").textContent=score;}
+document.getElementById("next").onclick=()=>{round++;document.getElementById("round").textContent=round;newQ()};
+document.getElementById("showHint").onclick=()=>{let h=document.getElementById("hint");h.style.display=h.style.display==="none"?"block":"none"};
+document.getElementById("unitTab").onclick=()=>{mode="circle";document.getElementById("circleView").style.display="block";document.getElementById("triangleView").style.display="none";document.getElementById("unitTab").classList.add("active");document.getElementById("triTab").classList.remove("active");document.getElementById("diagramTitle").textContent="Complete the unit circle";document.getElementById("diagramHint").textContent="One angle value or coordinate is hidden. Choose the answer to fill the blank.";newQ()};
+document.getElementById("triTab").onclick=()=>{mode="tri";document.getElementById("circleView").style.display="none";document.getElementById("triangleView").style.display="block";document.getElementById("triTab").classList.add("active");document.getElementById("unitTab").classList.remove("active");document.getElementById("diagramTitle").textContent="Recall the special triangles";document.getElementById("diagramHint").textContent="Use the 30°–60°–90° or 45°–45°–90° triangle to answer.";newQ()};
+newQ();
+</script></body></html>
